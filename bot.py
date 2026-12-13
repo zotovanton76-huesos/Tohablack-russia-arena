@@ -341,6 +341,19 @@ async def buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
     user_id = query.from_user.id
     data = query.data
+        if data == "reviews":
+        keyboard = [
+            [InlineKeyboardButton("✍️ Оставить отзыв", callback_data="review_add")],
+            [InlineKeyboardButton("📖 Посмотреть все отзывы", callback_data="review_list:0")],
+            [InlineKeyboardButton("⬅️ Назад", callback_data="home")]
+        ]
+        await query.edit_message_text(
+            "⭐ ОТЗЫВЫ ИГРОКОВ\n\n"
+            "Здесь игроки делятся своим мнением о BLACK RUSSIA ARENA.\n"
+            "Ты можешь оставить свой отзыв или прочитать отзывы других игроков.",
+            reply_markup=InlineKeyboardMarkup(keyboard)
+        )
+        return
 
     if data == "check_subscription":
         if await is_subscribed(user_id, context):
