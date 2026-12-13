@@ -720,7 +720,7 @@ async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE):
         return
 
     value = update.message.text.strip()
-        if flow == "review_text":
+    if flow == "review_text":
         if len(value) < 5 or len(value) > 1000:
             await update.message.reply_text(
                 "❌ Отзыв должен содержать от 5 до 1000 символов. Попробуй ещё раз."
