@@ -639,6 +639,7 @@ async def show_room_details(update, room_id):
         f"Сервер: {get_server_name(server_id)}\n"
         f"Создатель: {creator_nick}\n"
         f"Сумма: {amount} виртуальных рублей\n"
+        bank, fee, payout = prize_calculation(amount)
         f"Место встречи: {location}\n"
         f"Дополнительные условия: {conditions}\n\n"
         f"🛡 Гарант: {GUARANTOR}\n"
