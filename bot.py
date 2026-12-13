@@ -379,8 +379,7 @@ async def buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
         return
 
-    if data == "check_subscription":
-        if data.startswith("review_list:"):
+    if data.startswith("review_list:"):
         offset = int(data.split(":")[1])
         offset = max(0, offset)
 
