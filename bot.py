@@ -380,6 +380,83 @@ async def buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
         return
 
     if data == "check_subscription":
+        if data.startswith("review_list:"):
+        offset = int(data.split(":")[1])
+        offset = max(0, offset)
+
+        with db() as conn:
+            total = conn.execute(
+                "SELECT COUNT(*) FROM reviews"
+            ).fetchone()[0]
+
+            reviews = conn.execute(
+                """
+                SELECT nickname, server_id, rating, review_text, created_at
+                FROM reviews
+                ORDER BY id DESC
+                LIMIT 10 OFFSET ?
+                """,
+                (offset,)
+            ).fetchall()
+
+        if not reviews:
+            await query.edit_message_text(
+                "📖 Пока отзывов нет.\n\n"
+                "Будь первым, кто оставит отзыв!",
+                reply_markup=InlineKeyboardMarkup([
+                    [InlineKeyboardButton("⬅️ Назад", callback_data="reviews")]
+                ])
+            )
+            return
+
+        message = "⭐ ОТЗЫВЫ ИГРОКОВ\n"
+        message += f"Всего отзывов: {total}\n\n"
+
+        for nickname, server_id, rating, review_text, created_at in reviews:
+            stars = "⭐" * rating
+            server_name = get_server_name(server_id)
+
+            message += (
+                f"👤 {nickname}\n"
+                f"🏙 Сервер: {server_name}\n"
+                f"Оценка: {stars} ({rating}/5)\n"
+                f"💬 {review_text}\n"
+                f"📅 {created_at}\n"
+                "━━━━━━━━━━━━━━\n"
+            )
+
+        keyboard = []
+
+        navigation = []
+
+        if offset > 0:
+            navigation.append(
+                InlineKeyboardButton(
+                    "⬅️ Назад",
+                    callback_data=f"review_list:{max(0, offset - 10)}"
+                )
+            )
+
+        if offset + 10 < total:
+            navigation.append(
+                InlineKeyboardButton(
+                    "Вперёд ➡️",
+                    callback_data=f"review_list:{offset + 10}"
+                )
+            )
+
+        if navigation:
+            keyboard.append(navigation)
+
+        keyboard.append([
+            InlineKeyboardButton("⬅️ В меню отзывов", callback_data="reviews")
+        ])
+
+        await query.edit_message_text(
+            message,
+            reply_markup=InlineKeyboardMarkup(keyboard)
+        )
+        return
         if await is_subscribed(user_id, context):
             await query.answer("Подписка подтверждена!")
             await show_home(update)
