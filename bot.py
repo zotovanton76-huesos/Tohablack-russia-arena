@@ -113,6 +113,17 @@ def get_server_name(server_id):
         return SERVERS[server_id - 1]
     return "Неизвестный сервер"
 
+def format_money(value):
+    return f"{int(value):,}".replace(",", " ")
+
+
+def prize_calculation(stake):
+    stake = int(stake)
+    total_bank = stake * 2
+    guarantor_fee = total_bank * 10 // 100
+    winner_receives = total_bank - guarantor_fee
+    return total_bank, guarantor_fee, winner_receives
+
 
 def main_keyboard():
     return InlineKeyboardMarkup([
