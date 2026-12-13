@@ -720,6 +720,59 @@ async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE):
         return
 
     value = update.message.text.strip()
+        if flow == "review_text":
+        if len(value) < 5 or len(value) > 1000:
+            await update.message.reply_text(
+                "❌ Отзыв должен содержать от 5 до 1000 символов. Попробуй ещё раз."
+            )
+            return
+
+        with db() as conn:
+            player = conn.execute(
+                "SELECT server_id, nickname FROM players "
+                "WHERE user_id=? ORDER BY rowid DESC LIMIT 1",
+                (user_id,)
+            ).fetchone()
+
+        if not player:
+            context.user_data.pop("flow", None)
+            context.user_data.pop("review_rating", None)
+            await update.message.reply_text(
+                "Сначала выбери сервер и укажи свой игровой ник. "
+                "После этого сможешь оставить отзыв."
+            )
+            return
+
+        server_id, nickname = player
+        rating = context.user_data.get("review_rating")
+
+        if not rating:
+            context.user_data.pop("flow", None)
+            await update.message.reply_text(
+                "Не удалось определить оценку. Начни оформление отзыва заново."
+            )
+            return
+
+        with db() as conn:
+            conn.execute(
+                """
+                INSERT INTO reviews (user_id, nickname, server_id, rating, review_text)
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (user_id, nickname, server_id, rating, value)
+            )
+
+        context.user_data.pop("flow", None)
+        context.user_data.pop("review_rating", None)
+
+        await update.message.reply_text(
+            "✅ Твой отзыв опубликован!\n\n"
+            f"👤 Ник: {nickname}\n"
+            f"🏙 Сервер: {get_server_name(server_id)}\n"
+            f"⭐ Оценка: {rating}/5\n\n"
+            "Спасибо, что поделился своим мнением!"
+        )
+        return
 
     if flow == "search_server":
         if value.isdigit():
