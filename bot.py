@@ -341,7 +341,7 @@ async def buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
     user_id = query.from_user.id
     data = query.data
-        if data == "reviews":
+    if data == "reviews":
         keyboard = [
             [InlineKeyboardButton("✍️ Оставить отзыв", callback_data="review_add")],
             [InlineKeyboardButton("📖 Посмотреть все отзывы", callback_data="review_list:0")],
