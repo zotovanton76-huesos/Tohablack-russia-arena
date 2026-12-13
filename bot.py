@@ -456,6 +456,8 @@ async def buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
             reply_markup=InlineKeyboardMarkup(keyboard)
         )
         return
+        
+        if data == "check_subscription":
         if await is_subscribed(user_id, context):
             await query.answer("Подписка подтверждена!")
             await show_home(update)
