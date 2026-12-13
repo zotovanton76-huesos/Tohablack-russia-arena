@@ -591,7 +591,12 @@ async def show_rooms(update, server_id, mode):
     else:
         lines.append("Выбери игру, чтобы посмотреть подробности:")
         for room_id, creator_nick, amount in rows:
-            lines.append(f"\n#{room_id} — {creator_nick} — {amount} ₽")
+            bank, fee, payout = prize_calculation(amount)
+            lines.append(
+                f"\n#{room_id} — {creator_nick} — ставка "
+                f"{format_money(amount)} виртуальных ₽ · банк "
+                f"{format_money(bank)} виртуальных ₽"
+            )
             buttons.append([
                 InlineKeyboardButton(
                     f"Игра #{room_id} — {creator_nick}",
