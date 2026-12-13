@@ -87,6 +87,17 @@ def init_db():
                 joiner_nick TEXT
             )
         """)
+                conn.execute("""
+            CREATE TABLE IF NOT EXISTS reviews (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                nickname TEXT NOT NULL,
+                server_id INTEGER NOT NULL,
+                rating INTEGER NOT NULL,
+                review_text TEXT NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
 
 
 def get_nickname(user_id, server_id):
