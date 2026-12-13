@@ -139,6 +139,7 @@ def prize_calculation(stake):
 def main_keyboard():
     return InlineKeyboardMarkup([
         [InlineKeyboardButton("🎮 Выбрать сервер", callback_data="servers:0")],
+        [InlineKeyboardButton("⭐ Отзывы", callback_data="reviews")],
         [InlineKeyboardButton("👤 Мой профиль", callback_data="profile")],
     ])
 
