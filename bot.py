@@ -353,6 +353,31 @@ async def buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
             "Ты можешь оставить свой отзыв или прочитать отзывы других игроков.",
             reply_markup=InlineKeyboardMarkup(keyboard)
         )
+
+        if data == "review_add":
+        context.user_data["flow"] = "review_rating"
+        keyboard = [
+            [InlineKeyboardButton("⭐ 1", callback_data="review_rate:1"),
+             InlineKeyboardButton("⭐⭐ 2", callback_data="review_rate:2")],
+            [InlineKeyboardButton("⭐⭐⭐ 3", callback_data="review_rate:3")],
+            [InlineKeyboardButton("⭐⭐⭐⭐ 4", callback_data="review_rate:4")],
+            [InlineKeyboardButton("⭐⭐⭐⭐⭐ 5", callback_data="review_rate:5")],
+            [InlineKeyboardButton("⬅️ Назад", callback_data="reviews")]
+        ]
+        await query.edit_message_text(
+            "✍️ ОСТАВИТЬ ОТЗЫВ\n\nСначала поставь оценку от 1 до 5 звёзд:",
+            reply_markup=InlineKeyboardMarkup(keyboard)
+        )
+        return
+
+    if data.startswith("review_rate:"):
+        rating = int(data.split(":")[1])
+        context.user_data["review_rating"] = rating
+        context.user_data["flow"] = "review_text"
+        await query.edit_message_text(
+            f"⭐ Твоя оценка: {rating}/5\n\nТеперь напиши текст своего отзыва:"
+        )
+        return
         return
 
     if data == "check_subscription":
