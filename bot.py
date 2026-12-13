@@ -87,7 +87,7 @@ def init_db():
                 joiner_nick TEXT
             )
         """)
-                conn.execute("""
+        conn.execute("""
             CREATE TABLE IF NOT EXISTS reviews (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 user_id INTEGER NOT NULL,
