@@ -379,16 +379,6 @@ async def buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
         return
 
-    if data.startswith("review_rate:"):
-        rating = int(data.split(":")[1])
-        context.user_data["review_rating"] = rating
-        context.user_data["flow"] = "review_text"
-        await query.edit_message_text(
-            f"⭐ Твоя оценка: {rating}/5\n\nТеперь напиши текст своего отзыва:"
-        )
-        return
-        return
-
     if data == "check_subscription":
         if await is_subscribed(user_id, context):
             await query.answer("Подписка подтверждена!")
