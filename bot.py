@@ -775,18 +775,24 @@ async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
         context.user_data.clear()
 
+        bank, fee, payout = prize_calculation(amount)
+
         await update.message.reply_text(
-            f"✅ ИГРА №{room_id} СОЗДАНА!\n\n"
-            f"Сервер: {get_server_name(server_id)}\n"
-            f"Режим: {'Монетка' if mode == 'coin' else 'Дуэль 1 на 1'}\n"
-            f"Создатель: {nickname}\n"
-            f"Сумма: {amount} виртуальных рублей\n"
-            f"Место: {location}\n"
-            f"Условия: {conditions}\n"
-            f"Гарант: {GUARANTOR}\n\n"
-            "Теперь другие игроки могут найти твою игру "
-            "в разделе «Играть»."
-        )
+    f"✅ ИГРА №{room_id} СОЗДАНА!\n\n"
+    f"🏙 Сервер: {get_server_name(server_id)}\n"
+    f"🎮 Режим: {'Монетка' if mode == 'coin' else 'Дуэль 1 на 1'}\n"
+    f"👤 Создатель: {nickname}\n"
+    f"📍 Место: {location}\n"
+    f"📝 Условия: {conditions}\n\n"
+    "💰 ФИНАНСОВЫЙ РАСЧЁТ\n"
+    f"Ставка каждого игрока: {format_money(amount)} виртуальных ₽\n"
+    f"🏦 Общий банк: {format_money(bank)} виртуальных ₽\n"
+    f"🛡 Комиссия гаранта (10%): {format_money(fee)} виртуальных ₽\n"
+    f"🏆 Победитель получит: {format_money(payout)} виртуальных ₽\n\n"
+    f"🛡 Гарант: {GUARANTOR}\n\n"
+    "Другие игроки могут найти игру в разделе «Играть».\n"
+    "⚠️ Расчёт предварительный: бот не принимает и не переводит игровую валюту."
+)
 
 
 def main():
