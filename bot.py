@@ -719,7 +719,7 @@ async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await show_subscription(update)
         return
 
-        value = update.message.text.strip()
+    value = update.message.text.strip()
 
     if flow == "review_text":
         if len(value) < 5 or len(value) > 1000:
