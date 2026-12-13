@@ -634,17 +634,21 @@ async def show_room_details(update, room_id):
     mode_name = "Монетка" if mode == "coin" else "Дуэль 1 на 1"
 
     text = (
-        f"🎮 ИГРА №{room_id}\n\n"
-        f"Режим: {mode_name}\n"
-        f"Сервер: {get_server_name(server_id)}\n"
-        f"Создатель: {creator_nick}\n"
-        f"Сумма: {amount} виртуальных рублей\n"
-        bank, fee, payout = prize_calculation(amount)
-        f"Место встречи: {location}\n"
-        f"Дополнительные условия: {conditions}\n\n"
-        f"🛡 Гарант: {GUARANTOR}\n"
-        f"Статус: {status}"
-    )
+    f"🎮 ИГРА №{room_id}\n\n"
+    f"Режим: {mode_name}\n"
+    f"Сервер: {get_server_name(server_id)}\n"
+    f"Создатель: {creator_nick}\n\n"
+    f"💰 СТАВКА КАЖДОГО ИГРОКА: {format_money(amount)} виртуальных ₽\n"
+    f"🏦 ОБЩИЙ БАНК (2 игрока): {format_money(bank)} виртуальных ₽\n"
+    f"🛡 КОМИССИЯ ГАРАНТА (10%): {format_money(fee)} виртуальных ₽\n"
+    f"🏆 ПОБЕДИТЕЛЬ ПОЛУЧИТ: {format_money(payout)} виртуальных ₽\n\n"
+    f"📍 Место встречи: {location}\n"
+    f"📝 Дополнительные условия: {conditions}\n\n"
+    f"🛡 Гарант: {GUARANTOR}\n"
+    f"Статус: {status}\n\n"
+    "⚠️ Расчёт предварительный. Бот не принимает и не переводит игровую валюту; "
+    "участники должны самостоятельно согласовать передачу валюты и комиссию гаранта."
+)
 
     await update.callback_query.edit_message_text(
         text,
